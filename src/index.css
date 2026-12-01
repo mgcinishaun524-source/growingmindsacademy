@@ -33,8 +33,11 @@
 
     /* Typography Tokens */
     --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
-    --font-display: 'UnifrakturMaguntia', 'Old English Text MT', serif;
-    --font-old-english: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+    /* Modern, iOS-style display stack: real SF Pro on Apple devices, Segoe UI
+       on Windows, with zero web-font download. */
+    --font-display:
+      system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue',
+      Arial, sans-serif;
 
     /* Material Timing */
     --gma-ease-material: cubic-bezier(0.22, 1, 0.36, 1);
@@ -53,10 +56,9 @@
     overflow-x: clip;
   }
 
-  h1, h2, h3, h4, h5, h6, .font-display, .font-old-english {
-    font-family: 'UnifrakturMaguntia', 'Old English Text MT', serif;
-    font-weight: 400;
-    font-synthesis-weight: none;
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
     letter-spacing: 0.015em;
     text-wrap: balance;
   }
@@ -86,11 +88,10 @@
    GMA iOS & visionOS-INSPIRED MATERIAL SYSTEM
    ========================================================================== */
 @layer components {
-  .font-display,
-  .font-old-english {
-    font-family: 'UnifrakturMaguntia', 'Old English Text MT', serif;
-    font-weight: 400;
-    font-synthesis-weight: none;
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.015em;
   }
 
   /* Ultra-subtle monochromatic film/paper micro-grain overlay */

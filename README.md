@@ -73,7 +73,7 @@ The stack below was verified directly against `package.json` and the source tree
 | UI primitives | **@radix-ui/react-slot**, **@radix-ui/react-separator**, **class-variance-authority** |
 | SEO | Build-time prerendering, JSON-LD and metadata injection via a custom Vite plugin |
 
-There is **no `tailwind.config.js`**. Tailwind v4 is configured entirely through design tokens declared in `src/index.css` using the `@theme`/CSS custom-property layer (`--gma-navy`, `--gma-gold`, radius and shadow tokens, and typography tokens for the Manrope body face and the UnifrakturMaguntia display face).
+There is **no `tailwind.config.js`**. Tailwind v4 is configured entirely through design tokens declared in `src/index.css` using the `@theme`/CSS custom-property layer (`--gma-navy`, `--gma-gold`, radius and shadow tokens, a typography token for the Manrope body face, and a system display stack that renders native SF Pro on Apple devices and Segoe UI on Windows).
 
 ---
 
@@ -174,7 +174,7 @@ Optimisations below are implemented in the repository. Figures are not restated 
 
 **Deferred three.js.** The interactive footer stage is the only 3D-heavy component. It is loaded with `React.lazy` and mounted only when the footer scrolls into view (via an `IntersectionObserver`), so the WebGL library is fetched off the critical path and never blocks first paint.
 
-**Fonts.** Only the two fonts actually used are requested from Google Fonts — **Manrope** (body) and **UnifrakturMaguntia** (display) — with `preconnect` hints for the font hosts.
+**Fonts.** Only **Manrope** (body) is requested from Google Fonts, with `preconnect` hints for the font hosts. Display headings use a native system stack (`system-ui` / `-apple-system` / `Segoe UI`), so they render as SF Pro on Apple devices and Segoe UI on Windows without any additional download.
 
 **Dependency hygiene.** Dependencies that were confirmed unused in the source tree were removed, reducing the installed footprint and the attack surface (see [Important notes](#important-notes)).
 

@@ -153,7 +153,7 @@ export const InnovationPage: React.FC<InnovationPageProps> = ({ onNavigate }) =>
               </h2>
               <p className="mt-5 text-base leading-[1.75] text-[#17243A]/80">
                 Children grow up surrounded by devices that conceal how they operate. Through age-appropriate robotics, coding, and ICT instruction,{' '}
-                <BrandWordmark className="text-[1.14em] text-[#14264A]" /> invites learners behind the screen—teaching them to reason step by step, test hypotheses, collaborate respectfully, and build tangible work with patience.
+                <BrandWordmark className="text-[#14264A]" /> invites learners behind the screen—teaching them to reason step by step, test hypotheses, collaborate respectfully, and build tangible work with patience.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4">

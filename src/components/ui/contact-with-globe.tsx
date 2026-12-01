@@ -896,7 +896,7 @@ export default function ContactWithGlobe({
 
                 <p className="text-sm leading-relaxed text-[#17243A]/78">
                   Your message has been prepared for{' '}
-                  <BrandWordmark className="text-[1.14em] text-[#14264A]" />. Send it immediately through our official WhatsApp desk or your default email client so our team in Bulawayo receives it directly.
+                  <BrandWordmark className="text-[#14264A]" />. Send it immediately through our official WhatsApp desk or your default email client so our team in Bulawayo receives it directly.
                 </p>
 
                 <div className="flex flex-col gap-3 pt-2 sm:flex-row">

@@ -517,7 +517,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </h2>
 
               <p className="mt-5 max-w-lg text-sm sm:text-base leading-[1.8] text-[#17243A]/68">
-                <BrandWordmark className="text-[1.14em] text-[#14264A]" /> in Bulawayo exists for families who expect more than rote instruction. Across our Toddler, ECD A, ECD B, and Primary School years, we protect the natural curiosity of childhood while instilling quiet habits of precision, reading depth, and practical technological fluency.
+                <BrandWordmark className="text-[#14264A]" /> in Bulawayo exists for families who expect more than rote instruction. Across our Toddler, ECD A, ECD B, and Primary School years, we protect the natural curiosity of childhood while instilling quiet habits of precision, reading depth, and practical technological fluency.
               </p>
 
               <div className="mt-9">
@@ -1120,7 +1120,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
 
               <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#FAFAF7]/82">
-                <BrandWordmark className="text-[1.14em] text-[#FAFAF7]" /> invites Bulawayo families to enquire for 2027 placement across Toddler, ECD A, ECD B, and Primary School. Speak directly with our admissions office or submit an enquiry online.
+                <BrandWordmark className="text-[#FAFAF7]" /> invites Bulawayo families to enquire for 2027 placement across Toddler, ECD A, ECD B, and Primary School. Speak directly with our admissions office or submit an enquiry online.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-5">

@@ -131,7 +131,7 @@ export const AdmissionsEnquiryForm: React.FC<{ initialProgramme?: string }> = ({
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#17243A]/75">
               Your 2027 admission enquiry summary is ready below. Send it directly to the{' '}
-              <BrandWordmark className="text-[1.14em] text-[#14264A]" /> Admissions Desk via WhatsApp or Email to receive campus details and next steps in Bulawayo.
+              <BrandWordmark className="text-[#14264A]" /> Admissions Desk via WhatsApp or Email to receive campus details and next steps in Bulawayo.
             </p>
           </div>
         </div>

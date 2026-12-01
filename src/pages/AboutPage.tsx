@@ -96,7 +96,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 An institution designed with intention from day one.
               </h2>
               <p className="text-sm sm:text-base leading-[1.75] text-[#17243A]/80">
-                <BrandWordmark className="text-[1.14em] text-[#14264A]" /> was established to offer families in Bulawayo a calm, structured, and genuinely innovative learning environment spanning Toddler, ECD A, ECD B, and Primary School.
+                <BrandWordmark className="text-[#14264A]" /> was established to offer families in Bulawayo a calm, structured, and genuinely innovative learning environment spanning Toddler, ECD A, ECD B, and Primary School.
               </p>
               <p className="text-sm sm:text-base leading-[1.75] text-[#17243A]/80">
                 We believe early and primary education shapes how young people approach challenge for the rest of their lives. When curiosity is met with careful mentorship rather than haste, children develop lasting confidence, thoughtful character, and intellectual independence.
@@ -235,7 +235,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               </h2>
               <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#17243A]/75">
                 Every image area across this platform is structured so authentic{' '}
-                <BrandWordmark className="text-[1.14em] text-[#14264A]" /> photography can be updated seamlessly as school terms unfold.
+                <BrandWordmark className="text-[#14264A]" /> photography can be updated seamlessly as school terms unfold.
               </p>
               <a
                 href={getRouteHref('admissions')}

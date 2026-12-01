@@ -4,7 +4,7 @@ const BRAND_NAME = 'Growing Minds Academy';
 
 /**
  * Splits any string containing "Growing Minds Academy" and renders every
- * occurrence of the school name in Old English typography while preserving
+ * occurrence of the school name in the display typeface while preserving
  * surrounding prose styling.
  */
 export function renderBrandText(text: string): React.ReactNode {
@@ -17,7 +17,7 @@ export function renderBrandText(text: string): React.ReactNode {
     <React.Fragment key={idx}>
       {part}
       {idx < parts.length - 1 && (
-        <span className="font-old-english normal-case tracking-[0.015em] text-[1.14em] leading-none">
+        <span className="font-display normal-case tracking-[0.015em] leading-none">
           {BRAND_NAME}
         </span>
       )}
@@ -29,9 +29,7 @@ export const BrandWordmark: React.FC<{
   className?: string;
   children?: React.ReactNode;
 }> = ({ className = '', children = BRAND_NAME }) => (
-  <span
-    className={`font-old-english normal-case tracking-[0.015em] ${className}`.trim()}
-  >
+  <span className={`font-display normal-case tracking-[0.015em] ${className}`.trim()}>
     {children}
   </span>
 );
