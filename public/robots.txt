@@ -1,0 +1,6 @@
+# Growing Minds Academy (GMA) — Bulawayo, Zimbabwe
+# Robots exclusion and crawlability directives
+User-agent: *
+Allow: /
+
+Sitemap: https://ais-pre-fa7ki5sldyrmmzjnzey757-738283440223.europe-west2.run.app/sitemap.xml

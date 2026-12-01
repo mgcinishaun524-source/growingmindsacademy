@@ -1,0 +1,557 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --gma-navy: #14264A;
+    --gma-deep-navy: #101D37;
+    --gma-blue: #243D70;
+    --gma-gold: #C9A45C;
+    --gma-warm-white: #FAFAF7;
+    --gma-white: #FFFFFF;
+    --gma-neutral: #E9E8E2;
+    --gma-text: #17243A;
+    --gma-hairline: rgba(20, 38, 74, 0.12);
+    --gma-hairline-light: rgba(250, 250, 247, 0.16);
+
+    /* Corner Geometry Tokens */
+    --gma-radius-primary: 20px;
+    --gma-radius-secondary: 16px;
+    --gma-radius-compact: 14px;
+    --gma-radius-panel: 22px;
+
+    /* Shadow Engine Tokens (Contact + Ambient + Specular) */
+    --gma-shadow-low:
+      0 1px 2px rgba(16, 29, 55, 0.06),
+      0 6px 16px -6px rgba(16, 29, 55, 0.11);
+    --gma-shadow-mid:
+      0 2px 6px rgba(16, 29, 55, 0.06),
+      0 14px 32px -12px rgba(16, 29, 55, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    --gma-shadow-high:
+      0 4px 12px rgba(10, 18, 35, 0.12),
+      0 24px 52px -14px rgba(10, 18, 35, 0.24);
+
+    /* Typography Tokens */
+    --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+    --font-display: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+    --font-old-english: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+
+    /* Material Timing */
+    --gma-ease-material: cubic-bezier(0.22, 1, 0.36, 1);
+    --gma-duration-material: 240ms;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    background-color: var(--gma-warm-white);
+    color: var(--gma-text);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display, .font-old-english {
+    font-family: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+    font-weight: 400;
+    font-synthesis-weight: none;
+    letter-spacing: 0.015em;
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid #C9A45C;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   GMA iOS & visionOS-INSPIRED MATERIAL SYSTEM
+   ========================================================================== */
+@layer components {
+  .font-display,
+  .font-old-english {
+    font-family: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+    font-weight: 400;
+    font-synthesis-weight: none;
+  }
+
+  /* Ultra-subtle monochromatic film/paper micro-grain overlay */
+  .gma-grain-overlay {
+    position: relative;
+  }
+  .gma-grain-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.024;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* Directional environmental light falloff */
+  .gma-light-warm {
+    background-image: radial-gradient(
+      ellipse 85% 55% at 18% 0%,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(250, 250, 247, 0) 70%
+    );
+  }
+
+  .gma-light-navy {
+    background-image: radial-gradient(
+      ellipse 75% 55% at 82% 0%,
+      rgba(36, 61, 112, 0.44) 0%,
+      rgba(16, 29, 55, 0) 72%
+    );
+  }
+
+  /* --------------------------------------------------------------------------
+     3-LEVEL FROSTED GLASS MATERIAL SYSTEM
+     -------------------------------------------------------------------------- */
+
+  /* Level 1: Light Glass (high transparency, subtle blur, fine edge sheen) */
+  .gma-glass-1 {
+    border-radius: var(--gma-radius-compact);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.68) 0%,
+      rgba(250, 250, 247, 0.54) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.92),
+      0 6px 18px -6px rgba(16, 29, 55, 0.14);
+  }
+
+  /* Level 2: Standard Glass (visible translucency, medium blur, soft lighting) */
+  .gma-glass-2,
+  .gma-glass-panel-light {
+    border-radius: var(--gma-radius-panel);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(250, 250, 247, 0.84) 100%
+    );
+    border: 1px solid rgba(20, 38, 74, 0.1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -1px 0 rgba(20, 38, 74, 0.04),
+      0 4px 12px rgba(16, 29, 55, 0.07),
+      0 20px 44px -14px rgba(16, 29, 55, 0.18);
+  }
+
+  /* Level 3: Deep Glass (dark navy translucent separation, crisp rim light) */
+  .gma-glass-3,
+  .gma-glass-panel-dark {
+    border-radius: var(--gma-radius-panel);
+    background: linear-gradient(
+      165deg,
+      rgba(24, 43, 82, 0.84) 0%,
+      rgba(16, 29, 55, 0.9) 100%
+    );
+    border: 1px solid rgba(250, 250, 247, 0.18);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1px 0 rgba(6, 12, 26, 0.45),
+      0 6px 16px rgba(6, 12, 26, 0.28),
+      0 26px 56px -16px rgba(6, 12, 26, 0.56);
+  }
+
+  /* Floating Compact iOS Navigation Bar Materials */
+  .gma-glass-nav-dark {
+    background: linear-gradient(
+      180deg,
+      rgba(22, 39, 74, 0.82) 0%,
+      rgba(16, 29, 55, 0.78) 100%
+    );
+    border: 1px solid rgba(250, 250, 247, 0.18);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 4px 12px rgba(8, 15, 30, 0.22),
+      0 18px 42px -12px rgba(8, 15, 30, 0.44);
+  }
+
+  .gma-glass-nav-light {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(250, 250, 247, 0.86) 100%
+    );
+    border: 1px solid rgba(20, 38, 74, 0.1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      0 4px 12px rgba(16, 29, 55, 0.06),
+      0 16px 38px -12px rgba(16, 29, 55, 0.15);
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .gma-glass-1 {
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+    }
+
+    .gma-glass-nav-dark {
+      background: linear-gradient(
+        180deg,
+        rgba(22, 39, 74, 0.62) 0%,
+        rgba(16, 29, 55, 0.56) 100%
+      );
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+    }
+
+    .gma-glass-nav-light {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(250, 250, 247, 0.72) 100%
+      );
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+    }
+
+    @media (min-width: 640px) {
+      .gma-glass-2,
+      .gma-glass-panel-light {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.8) 0%,
+          rgba(250, 250, 247, 0.72) 100%
+        );
+        backdrop-filter: blur(20px) saturate(155%);
+        -webkit-backdrop-filter: blur(20px) saturate(155%);
+      }
+
+      .gma-glass-3,
+      .gma-glass-panel-dark {
+        background: linear-gradient(
+          165deg,
+          rgba(24, 43, 82, 0.68) 0%,
+          rgba(16, 29, 55, 0.74) 100%
+        );
+        backdrop-filter: blur(22px) saturate(150%);
+        -webkit-backdrop-filter: blur(22px) saturate(150%);
+      }
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     ELEVATED ARCHITECTURAL SURFACES & PHOTOGRAPHY DEPTH
+     -------------------------------------------------------------------------- */
+  .gma-surface-elevated {
+    border-radius: var(--gma-radius-panel);
+    background: linear-gradient(180deg, #FFFFFF 0%, #FCFCF9 100%);
+    border: 1px solid rgba(20, 38, 74, 0.1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -1px 0 rgba(20, 38, 74, 0.03),
+      0 2px 6px rgba(16, 29, 55, 0.05),
+      0 18px 42px -18px rgba(16, 29, 55, 0.14);
+  }
+
+  .gma-photo-depth {
+    box-shadow:
+      0 4px 12px -2px rgba(16, 29, 55, 0.09),
+      0 24px 52px -18px rgba(16, 29, 55, 0.22);
+  }
+
+  .gma-photo-depth-dark {
+    box-shadow:
+      0 4px 14px -2px rgba(4, 9, 20, 0.42),
+      0 28px 56px -18px rgba(4, 9, 20, 0.64);
+  }
+
+  /* --------------------------------------------------------------------------
+     TACTILE BUTTON MATERIAL SYSTEM
+     -------------------------------------------------------------------------- */
+  .gma-btn-navy,
+  .gma-btn-gold,
+  .gma-btn-glass-dark,
+  .gma-btn-glass-light,
+  .gma-btn-white {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--gma-radius-primary);
+    transition:
+      transform 240ms var(--gma-ease-material),
+      box-shadow 240ms var(--gma-ease-material),
+      background 240ms var(--gma-ease-material),
+      border-color 240ms var(--gma-ease-material),
+      filter 240ms var(--gma-ease-material);
+  }
+
+  /* Subtle top specular reflection strip across every dimensional button */
+  .gma-btn-navy::before,
+  .gma-btn-gold::before,
+  .gma-btn-glass-dark::before,
+  .gma-btn-glass-light::before,
+  .gma-btn-white::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(255, 255, 255, 0.16) 48%,
+      rgba(255, 255, 255, 0) 76%
+    );
+    transform: translateX(-110%);
+    transition: transform 520ms var(--gma-ease-material);
+  }
+
+  .gma-btn-navy:hover::before,
+  .gma-btn-gold:hover::before,
+  .gma-btn-glass-dark:hover::before,
+  .gma-btn-glass-light:hover::before,
+  .gma-btn-white:hover::before {
+    transform: translateX(110%);
+  }
+
+  /* Secondary & Compact Corner Radius Helpers */
+  .gma-btn-secondary {
+    border-radius: var(--gma-radius-secondary);
+  }
+
+  .gma-btn-compact {
+    border-radius: var(--gma-radius-compact);
+  }
+
+  /* Disabled State Across All Materials */
+  .gma-btn-navy:disabled,
+  .gma-btn-gold:disabled,
+  .gma-btn-glass-dark:disabled,
+  .gma-btn-glass-light:disabled,
+  .gma-btn-white:disabled {
+    opacity: 0.48;
+    pointer-events: none;
+    box-shadow: none;
+  }
+
+  /* PRIMARY NAVY BUTTON */
+  .gma-btn-navy {
+    background: linear-gradient(180deg, #213B6E 0%, #172C55 56%, #122244 100%);
+    color: #FAFAF7;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      inset 0 -1.5px 0 rgba(7, 14, 28, 0.45),
+      0 2px 6px rgba(16, 29, 55, 0.18),
+      0 12px 26px -8px rgba(16, 29, 55, 0.38);
+  }
+
+  .gma-btn-navy:hover {
+    background: linear-gradient(180deg, #284680 0%, #1C3566 56%, #162950 100%);
+    transform: translateY(-1.5px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.32),
+      inset 0 -1.5px 0 rgba(7, 14, 28, 0.4),
+      0 4px 10px rgba(16, 29, 55, 0.22),
+      0 18px 34px -8px rgba(16, 29, 55, 0.44);
+  }
+
+  .gma-btn-navy:active {
+    transform: translateY(1px) scale(0.975);
+    box-shadow:
+      inset 0 2px 5px rgba(7, 14, 28, 0.5),
+      0 2px 6px -1px rgba(16, 29, 55, 0.26);
+  }
+
+  /* GOLD BUTTON */
+  .gma-btn-gold {
+    background: linear-gradient(180deg, #DEC07D 0%, #CFA95E 56%, #BE9444 100%);
+    color: #101D37;
+    border: 1px solid rgba(255, 248, 224, 0.58);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 252, 240, 0.65),
+      inset 0 -1.5px 0 rgba(118, 84, 24, 0.28),
+      0 2px 6px rgba(16, 29, 55, 0.16),
+      0 12px 26px -8px rgba(16, 29, 55, 0.34);
+  }
+
+  .gma-btn-gold:hover {
+    filter: brightness(1.03);
+    transform: translateY(-1.5px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 252, 242, 0.78),
+      inset 0 -1.5px 0 rgba(118, 84, 24, 0.24),
+      0 4px 10px rgba(16, 29, 55, 0.2),
+      0 18px 32px -8px rgba(16, 29, 55, 0.4);
+  }
+
+  .gma-btn-gold:active {
+    transform: translateY(1px) scale(0.975);
+    box-shadow:
+      inset 0 2px 4px rgba(96, 68, 18, 0.28),
+      0 3px 8px -2px rgba(16, 29, 55, 0.26);
+  }
+
+  /* DARK GLASS BUTTON */
+  .gma-btn-glass-dark {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(250, 250, 247, 0.08) 100%
+    );
+    color: #FAFAF7;
+    border: 1px solid rgba(250, 250, 247, 0.26);
+    backdrop-filter: blur(18px) saturate(155%);
+    -webkit-backdrop-filter: blur(18px) saturate(155%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      inset 0 -1px 0 rgba(6, 12, 26, 0.22),
+      0 4px 12px rgba(6, 12, 26, 0.18),
+      0 12px 26px -10px rgba(6, 12, 26, 0.34);
+  }
+
+  .gma-btn-glass-dark:hover {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.21) 0%,
+      rgba(250, 250, 247, 0.13) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.42);
+    transform: translateY(-1.5px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.34),
+      0 6px 16px rgba(6, 12, 26, 0.24),
+      0 18px 34px -10px rgba(6, 12, 26, 0.42);
+  }
+
+  .gma-btn-glass-dark:active {
+    transform: translateY(1px) scale(0.975);
+    box-shadow:
+      inset 0 2px 4px rgba(6, 12, 26, 0.3),
+      0 2px 8px rgba(6, 12, 26, 0.22);
+  }
+
+  /* LIGHT GLASS BUTTON */
+  .gma-btn-glass-light {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(250, 250, 247, 0.62) 100%
+    );
+    color: #14264A;
+    border: 1px solid rgba(20, 38, 74, 0.14);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.94),
+      0 2px 6px rgba(16, 29, 55, 0.06),
+      0 10px 24px -10px rgba(16, 29, 55, 0.14);
+  }
+
+  .gma-btn-glass-light:hover {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(250, 250, 247, 0.8) 100%
+    );
+    border-color: rgba(20, 38, 74, 0.22);
+    transform: translateY(-1.5px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 4px 10px rgba(16, 29, 55, 0.08),
+      0 16px 30px -10px rgba(16, 29, 55, 0.2);
+  }
+
+  .gma-btn-glass-light:active {
+    transform: translateY(1px) scale(0.975);
+    box-shadow:
+      inset 0 1px 3px rgba(16, 29, 55, 0.12),
+      0 2px 6px rgba(16, 29, 55, 0.08);
+  }
+
+  /* WARM WHITE BUTTON */
+  .gma-btn-white {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F6F5EF 100%);
+    color: #14264A;
+    border: 1px solid rgba(20, 38, 74, 0.13);
+    box-shadow:
+      inset 0 1px 0 #FFFFFF,
+      inset 0 -1px 0 rgba(20, 38, 74, 0.07),
+      0 2px 5px rgba(16, 29, 55, 0.06),
+      0 12px 26px -10px rgba(16, 29, 55, 0.15);
+  }
+
+  .gma-btn-white:hover {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF9F5 100%);
+    border-color: rgba(20, 38, 74, 0.22);
+    transform: translateY(-1.5px);
+    box-shadow:
+      inset 0 1px 0 #FFFFFF,
+      inset 0 -1px 0 rgba(20, 38, 74, 0.05),
+      0 4px 10px rgba(16, 29, 55, 0.08),
+      0 18px 34px -10px rgba(16, 29, 55, 0.2);
+  }
+
+  .gma-btn-white:active {
+    transform: translateY(1px) scale(0.975);
+    box-shadow:
+      inset 0 2px 4px rgba(16, 29, 55, 0.1),
+      0 2px 6px rgba(16, 29, 55, 0.08);
+  }
+
+  /* --------------------------------------------------------------------------
+     TACTILE FORM INPUT MATERIAL SYSTEM
+     -------------------------------------------------------------------------- */
+  .gma-input {
+    border-radius: var(--gma-radius-compact);
+    background: linear-gradient(180deg, #F3F2EC 0%, #FAFAF7 42%, #FFFFFF 100%);
+    border: 1px solid rgba(20, 38, 74, 0.15);
+    color: #14264A;
+    box-shadow:
+      inset 0 1.5px 3px rgba(16, 29, 55, 0.05),
+      0 1px 0 rgba(255, 255, 255, 0.85);
+    transition:
+      background 220ms var(--gma-ease-material),
+      border-color 220ms var(--gma-ease-material),
+      box-shadow 220ms var(--gma-ease-material);
+  }
+
+  .gma-input::placeholder {
+    color: rgba(23, 36, 58, 0.38);
+  }
+
+  .gma-input:hover {
+    border-color: rgba(20, 38, 74, 0.26);
+  }
+
+  .gma-input:focus {
+    outline: none;
+    background: #FFFFFF;
+    border-color: #C9A45C;
+    box-shadow:
+      inset 0 1px 2px rgba(16, 29, 55, 0.03),
+      0 0 0 3.5px rgba(201, 164, 92, 0.2),
+      0 6px 16px -6px rgba(20, 38, 74, 0.12);
+  }
+
+  .gma-input-error {
+    border-color: #9A3412;
+    box-shadow:
+      inset 0 1px 2px rgba(154, 52, 18, 0.06),
+      0 0 0 3px rgba(154, 52, 18, 0.12);
+  }
+}
+

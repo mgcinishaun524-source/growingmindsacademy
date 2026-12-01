@@ -1,0 +1,6 @@
+{
+  "name": "Growing Minds Academy",
+  "description": "Official digital experience for Growing Minds Academy (GMA), a private educational institution in Bulawayo, Zimbabwe offering Toddler, ECD A, ECD B, and Primary School programmes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
