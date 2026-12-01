@@ -38,23 +38,23 @@ interface HomePageProps {
 
 const LIFE_AT_GMA_HELIX_ITEMS: DitherHelixItem[] = [
   {
-    image: MEDIA_ASSETS.artsMusic.src,
+    image: MEDIA_ASSETS.helixArts.src,
     title: 'Creative Arts & Music',
   },
   {
-    image: MEDIA_ASSETS.athletics.src,
+    image: MEDIA_ASSETS.helixSports.src,
     title: 'Sports & Athletics',
   },
   {
-    image: MEDIA_ASSETS.primaryStudy.src,
+    image: MEDIA_ASSETS.helixPrimary.src,
     title: 'Guided Primary Study',
   },
   {
-    image: MEDIA_ASSETS.roboticsLab.src,
+    image: MEDIA_ASSETS.helixRobotics.src,
     title: 'Robotics & Coding Studio',
   },
   {
-    image: MEDIA_ASSETS.heroCampus.src,
+    image: MEDIA_ASSETS.helixCampus.src,
     title: 'Bulawayo Campus Grounds',
   },
 ];
@@ -75,8 +75,8 @@ const INNOVATION_CARD_DECK = [
   {
     shortLabel: 'ICT',
     tag: 'Core Systems',
-    image: MEDIA_ASSETS.heroCampus.src,
-    alt: MEDIA_ASSETS.heroCampus.alt,
+    image: MEDIA_ASSETS.campusCourtyard.src,
+    alt: MEDIA_ASSETS.campusCourtyard.alt,
   },
   {
     shortLabel: 'Digital Literacy',
@@ -356,7 +356,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#FAFAF7]/85"
           >
             <span>{SCHOOL_IDENTITY.location}</span>
-            <span className="h-px w-10 bg-[#C9A45C]" aria-hidden="true" />
             <span className="text-[#C9A45C] tabular-nums">
               Admissions {SCHOOL_IDENTITY.admissionsYear}
             </span>

@@ -185,8 +185,8 @@ export const InnovationPage: React.FC<InnovationPageProps> = ({ onNavigate }) =>
 
             <div className="lg:col-span-6">
               <EditorialImage
-                src={MEDIA_ASSETS.primaryStudy.src}
-                alt={MEDIA_ASSETS.primaryStudy.alt}
+                src={MEDIA_ASSETS.innovationStudio.src}
+                alt={MEDIA_ASSETS.innovationStudio.alt}
                 caption="Integrating analytical reading, mathematics, and structured technological inquiry"
                 slotLabel="STEM Integration Slot"
                 aspectClassName="aspect-[4/3]"

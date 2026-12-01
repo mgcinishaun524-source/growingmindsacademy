@@ -1,165 +1,52 @@
-import React, { useCallback, useState } from 'react';
-import {
-  APILoadingStatus,
-  APIProvider,
-  AdvancedMarker,
-  InfoWindow,
-  Map as GoogleMap,
-  Pin,
-  useAdvancedMarkerRef,
-  useApiIsLoaded,
-  useApiLoadingStatus,
-  useMap,
-} from '@vis.gl/react-google-maps';
-import { ArrowUpRight, Compass, Layers, MapPin } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { MapContainer, Marker, Popup, TileLayer, useMap } from 'react-leaflet';
+import { divIcon } from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import { ArrowUpRight, Compass, Layers } from 'lucide-react';
 import { buildWhatsAppUrl, SCHOOL_IDENTITY } from '../data/academyData';
-import { BrandWordmark } from './BrandWordmarkText';
 
-const BULAWAYO_CENTER = { lat: -20.15, lng: 28.5833 } as const;
-const GOOGLE_MAPS_API_KEY =
-  (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined) ?? '';
+// Bulawayo Metropolitan Province, Zimbabwe — keyless OpenStreetMap/Esri tiles.
+const BULAWAYO_CENTER: [number, number] = [-20.15, 28.5833];
 
-const MAP_CONTAINER_ID = 'gma-bulawayo-map';
+const STREET_TILES = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
+const STREET_ATTRIBUTION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors';
 
-interface BulawayoInteractiveMapProps {
-  mapTypeId: 'roadmap' | 'hybrid';
-  resetTrigger: number;
-}
+const SATELLITE_TILES =
+  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const SATELLITE_ATTRIBUTION =
+  'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics';
 
-const CampusMarker: React.FC = () => {
-  const [markerRef, marker] = useAdvancedMarkerRef();
-  const [infoOpen, setInfoOpen] = useState(true);
+// Branded navy/gold campus pin (no key, no external marker image dependency).
+const CAMPUS_PIN = divIcon({
+  className: 'gma-campus-pin',
+  html: [
+    '<svg width="34" height="46" viewBox="0 0 34 46" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">',
+    '<path d="M17 1C8.2 1 1 8.1 1 16.9 1 28.4 17 45 17 45s16-16.6 16-28.1C33 8.1 25.8 1 17 1z" fill="#14264A" stroke="#C9A45C" stroke-width="2"/>',
+    '<circle cx="17" cy="16.5" r="6" fill="#C9A45C"/>',
+    '</svg>',
+  ].join(''),
+  iconSize: [34, 46],
+  iconAnchor: [17, 45],
+  popupAnchor: [0, -42],
+});
 
-  const handleMarkerClick = useCallback(() => {
-    setInfoOpen((prev) => !prev);
-  }, []);
+const RecentreController: React.FC<{ trigger: number }> = ({ trigger }) => {
+  const map = useMap();
 
-  return (
-    <>
-      <AdvancedMarker
-        ref={markerRef}
-        position={BULAWAYO_CENTER}
-        title="Growing Minds Academy — Bulawayo, Zimbabwe"
-        onClick={handleMarkerClick}
-      >
-        <Pin
-          background="#14264A"
-          borderColor="#C9A45C"
-          glyphColor="#C9A45C"
-          scale={1.15}
-        />
-      </AdvancedMarker>
-
-      {infoOpen && marker && (
-        <InfoWindow
-          anchor={marker}
-          maxWidth={270}
-          onCloseClick={() => setInfoOpen(false)}
-        >
-          <div className="p-1 text-[#17243A]">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#C9A45C]">
-              Admissions 2027
-            </p>
-            <p className="mt-0.5 text-sm font-bold text-[#14264A]">
-              {SCHOOL_IDENTITY.name}
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-[#17243A]/75">
-              Bulawayo, Zimbabwe. Exact gate coordinates and directions are shared upon booking a campus visit.
-            </p>
-            <div className="mt-2.5 flex items-center gap-3 border-t border-[#14264A]/10 pt-2 text-xs font-semibold">
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#14264A] underline hover:text-[#243D70]"
-              >
-                WhatsApp Office
-              </a>
-              <a
-                href={SCHOOL_IDENTITY.phoneHref}
-                className="text-[#17243A]/75 hover:text-[#14264A]"
-              >
-                {SCHOOL_IDENTITY.phoneDisplay}
-              </a>
-            </div>
-          </div>
-        </InfoWindow>
-      )}
-    </>
-  );
-};
-
-const MapCameraController: React.FC<{ resetTrigger: number }> = ({
-  resetTrigger,
-}) => {
-  const map = useMap(MAP_CONTAINER_ID);
-
-  React.useEffect(() => {
-    if (!map || resetTrigger === 0) return;
-    map.panTo(BULAWAYO_CENTER);
-    map.setZoom(13);
-  }, [map, resetTrigger]);
+  useEffect(() => {
+    if (trigger === 0) return;
+    map.setView(BULAWAYO_CENTER, 13);
+  }, [map, trigger]);
 
   return null;
-};
-
-const BulawayoMapCanvas: React.FC<BulawayoInteractiveMapProps> = ({
-  mapTypeId,
-  resetTrigger,
-}) => {
-  const isLoaded = useApiIsLoaded();
-  const status = useApiLoadingStatus();
-
-  if (
-    status === APILoadingStatus.FAILED ||
-    status === APILoadingStatus.AUTH_FAILURE
-  ) {
-    return (
-      <div className="flex h-full w-full flex-col items-center justify-center bg-[#14264A] p-8 text-center text-[#FAFAF7]">
-        <MapPin className="h-7 w-7 text-[#C9A45C]" aria-hidden="true" />
-        <p className="mt-3 font-display text-2xl text-[#FAFAF7]">
-          Interactive map unavailable
-        </p>
-        <p className="mt-2 max-w-md text-sm text-[#FAFAF7]/75">
-          Unable to load Google Maps right now. Please check your connection or open Bulawayo directly in Google Maps using the button above.
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="relative h-full w-full">
-      {!isLoaded && (
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-[#E9E8E2]/80 text-xs font-semibold text-[#14264A]">
-          Loading Bulawayo interactive map…
-        </div>
-      )}
-      <GoogleMap
-        id={MAP_CONTAINER_ID}
-        mapId="DEMO_MAP_ID"
-        defaultCenter={BULAWAYO_CENTER}
-        defaultZoom={13}
-        mapTypeId={mapTypeId}
-        gestureHandling="cooperative"
-        mapTypeControl={false}
-        streetViewControl={true}
-        fullscreenControl={true}
-        zoomControl={true}
-        internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
-        style={{ width: '100%', height: '100%' }}
-      >
-        <CampusMarker />
-        <MapCameraController resetTrigger={resetTrigger} />
-      </GoogleMap>
-    </div>
-  );
 };
 
 export const BulawayoMapPanel: React.FC = () => {
   const [mapTypeId, setMapTypeId] = useState<'roadmap' | 'hybrid'>('roadmap');
   const [resetTrigger, setResetTrigger] = useState(0);
 
-  const googleMapsLink = `https://www.google.com/maps/search/?api=1&query=${BULAWAYO_CENTER.lat},${BULAWAYO_CENTER.lng}`;
+  const googleMapsLink = `https://www.google.com/maps/search/?api=1&query=${BULAWAYO_CENTER[0]},${BULAWAYO_CENTER[1]}`;
 
   return (
     <div className="gma-surface-elevated overflow-hidden">
@@ -210,46 +97,55 @@ export const BulawayoMapPanel: React.FC = () => {
       </div>
 
       <div className="relative h-[380px] sm:h-[440px] w-full overflow-hidden bg-[#E9E8E2]">
-        {GOOGLE_MAPS_API_KEY ? (
-          <APIProvider
-            apiKey={GOOGLE_MAPS_API_KEY}
-            libraries={['marker']}
-            language="en"
-            region="ZW"
-          >
-            <BulawayoMapCanvas
-              mapTypeId={mapTypeId}
-              resetTrigger={resetTrigger}
-            />
-          </APIProvider>
-        ) : (
-          <div className="flex h-full w-full flex-col justify-between bg-[#14264A] p-7 sm:p-10 text-[#FAFAF7]">
-            <div className="flex items-center justify-between text-xs text-[#FAFAF7]/70 tabular-nums">
-              <span>20.1500° S · 28.5833° E</span>
-              <span>Bulawayo Metropolitan Province</span>
-            </div>
-            <div className="my-auto max-w-md">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#C9A45C] mb-2">
-                <MapPin className="h-4 w-4" aria-hidden="true" />
-                <span>
-                  <BrandWordmark className="text-[1.22em]" /> · Bulawayo
-                </span>
+        <MapContainer
+          center={BULAWAYO_CENTER}
+          zoom={13}
+          scrollWheelZoom={false}
+          className="h-full w-full"
+          style={{ isolation: 'isolate' }}
+        >
+          <TileLayer
+            key={mapTypeId}
+            url={mapTypeId === 'roadmap' ? STREET_TILES : SATELLITE_TILES}
+            attribution={
+              mapTypeId === 'roadmap' ? STREET_ATTRIBUTION : SATELLITE_ATTRIBUTION
+            }
+            maxZoom={19}
+          />
+          <Marker position={BULAWAYO_CENTER} icon={CAMPUS_PIN}>
+            <Popup minWidth={230} maxWidth={270}>
+              <div className="text-[#17243A]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#C9A45C]">
+                  Admissions 2027
+                </p>
+                <p className="mt-0.5 text-sm font-bold text-[#14264A]">
+                  {SCHOOL_IDENTITY.name}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#17243A]/75">
+                  Bulawayo, Zimbabwe. Exact gate coordinates and directions are
+                  shared upon booking a campus visit.
+                </p>
+                <div className="mt-2.5 flex items-center gap-3 border-t border-[#14264A]/10 pt-2 text-xs font-semibold">
+                  <a
+                    href={buildWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#14264A] underline hover:text-[#243D70]"
+                  >
+                    WhatsApp Office
+                  </a>
+                  <a
+                    href={SCHOOL_IDENTITY.phoneHref}
+                    className="text-[#17243A]/75 hover:text-[#14264A]"
+                  >
+                    {SCHOOL_IDENTITY.phoneDisplay}
+                  </a>
+                </div>
               </div>
-              <p className="font-display text-2xl sm:text-3xl font-semibold text-[#FAFAF7] leading-tight">
-                Campus Visits & Directions
-              </p>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#FAFAF7]/75">
-                Interactive map requires a configured Google Maps API key. You can still view Bulawayo in Google Maps directly using “Open in Maps” above.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#FAFAF7]/15 pt-4 text-xs text-[#FAFAF7]/70">
-              <span>Direct campus directions shared on visit booking</span>
-              <span className="tabular-nums text-[#C9A45C]">
-                {SCHOOL_IDENTITY.phoneDisplay}
-              </span>
-            </div>
-          </div>
-        )}
+            </Popup>
+          </Marker>
+          <RecentreController trigger={resetTrigger} />
+        </MapContainer>
       </div>
     </div>
   );

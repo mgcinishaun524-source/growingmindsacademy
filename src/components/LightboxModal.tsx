@@ -85,7 +85,8 @@ export const LightboxModal: React.FC<LightboxModalProps> = ({
             <div className="flex items-center justify-between border-b border-[#FAFAF7]/14 px-5 py-4 sm:px-7">
               <div className="flex items-center gap-3 text-xs">
                 <span className="font-semibold text-[#C9A45C] tabular-nums">
-                  0{activeIndex + 1} / 0{items.length}
+                  {String(activeIndex + 1).padStart(2, '0')} /{' '}
+                  {String(items.length).padStart(2, '0')}
                 </span>
                 <span className="text-[#FAFAF7]/30" aria-hidden="true">
                   ·

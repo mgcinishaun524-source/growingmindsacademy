@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import {
   buildWhatsAppUrl,
   MEDIA_ASSETS,
@@ -30,8 +31,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
       <InnerPageHero
         title="Connect with our team in Bulawayo."
         description="Whether you are exploring 2027 enrolment, requesting programme information, or arranging a campus visit, reach Growing Minds Academy directly by form, WhatsApp, phone, or email."
-        imageSrc={MEDIA_ASSETS.athletics.src}
-        imageAlt={MEDIA_ASSETS.athletics.alt}
+        imageSrc={MEDIA_ASSETS.contactHero.src}
+        imageAlt={MEDIA_ASSETS.contactHero.alt}
         primaryAction={{
           label: 'Send a Direct Message',
           href: '#contact-desk',
@@ -85,6 +86,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                       <p className="mt-1 text-xs text-[#17243A]/70">
                         {renderBrandText(social.handlePlaceholder)}
                       </p>
+                      {social.href ? (
+                        <a
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#14264A] underline decoration-[#C9A45C] underline-offset-2 hover:text-[#243D70]"
+                        >
+                          <span>Follow on {social.platform}</span>
+                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      ) : null}
                     </li>
                   ))}
                 </ul>

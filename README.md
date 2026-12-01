@@ -45,7 +45,7 @@ The application is composed of seven public routes, each rendered by a dedicated
 Beyond static copy, the pages include several interactive components:
 
 - An **admissions enquiry form** (`AdmissionsEnquiryForm.tsx`) that composes a WhatsApp/email enquiry from parent input.
-- A **Bulawayo campus panel** (`BulawayoMapPanel.tsx`) using the Google Maps JavaScript API, with graceful handling when the API quota is reached.
+- A **Bulawayo campus panel** (`BulawayoMapPanel.tsx`) rendering a keyless OpenStreetMap/Esri map via Leaflet, with a branded campus pin and no third-party API key or billing account required.
 - An interactive **globe and contact composition** (`components/ui/contact-with-globe.tsx`) built with `d3` and `topojson-client`.
 - An **innovation scroll deck** (`InnovationScrollDeck.tsx`), a carousel (`dither-helix-carousel.tsx`), and a **lightbox modal** (`LightboxModal.tsx`) for media.
 - A signature **tear-off footer** (`components/ui/pushpin-tear-footer.tsx`) that includes a small interactive three.js "fuzzy critters" stage.
@@ -68,7 +68,7 @@ The stack below was verified directly against `package.json` and the source tree
 | Routing | Custom **History API** router in `src/App.tsx` (no routing library) |
 | 3D footer | **three.js**, lazily loaded in the footer only |
 | Globe | **d3** + **topojson-client** |
-| Map panel | **@vis.gl/react-google-maps** |
+| Map panel | **leaflet** + **react-leaflet** (keyless OpenStreetMap/Esri tiles) |
 | Icons | **lucide-react** |
 | UI primitives | **@radix-ui/react-slot**, **@radix-ui/react-separator**, **class-variance-authority** |
 | SEO | Build-time prerendering, JSON-LD and metadata injection via a custom Vite plugin |
@@ -102,7 +102,7 @@ growing-minds-academy/
    │  ├─ Header.tsx           # Primary navigation
    │  ├─ Footer.tsx           # Footer content + developer attribution
    │  ├─ EditorialImage.tsx   # <picture> image component (JPG + WebP)
-   │  ├─ BulawayoMapPanel.tsx # Google Maps campus panel
+   │  ├─ BulawayoMapPanel.tsx # Leaflet campus map panel (keyless tiles)
    │  └─ ...                  # Page heroes, lightbox, motion primitives
    ├─ data/academyData.ts     # Single source of truth for school content & media
    ├─ lib/                    # navigation helpers, className utilities
@@ -170,7 +170,7 @@ Optimisations below are implemented in the repository. Figures are not restated 
 
 **Lazy loading.** Below-the-fold imagery is lazy-loaded, deferring off-screen work until it is likely to be needed.
 
-**JavaScript code splitting.** `vite.config.ts` defines `manualChunks` groups for three.js, `d3`/`topojson-client`, Motion, Google Maps and `lucide-react`. The current build emits `vendor-three`, `vendor-geo`, `vendor-motion` and `vendor-icons` as separate cacheable chunks, keeping the entry bundle smaller and the long-lived dependencies independently cacheable.
+**JavaScript code splitting.** `vite.config.ts` defines `manualChunks` groups for three.js, `d3`/`topojson-client`, Motion, Leaflet and `lucide-react`. The current build emits `vendor-three`, `vendor-geo`, `vendor-motion`, `vendor-maps` and `vendor-icons` as separate cacheable chunks, keeping the entry bundle smaller and the long-lived dependencies independently cacheable.
 
 **Deferred three.js.** The interactive footer stage is the only 3D-heavy component. It is loaded with `React.lazy` and mounted only when the footer scrolls into view (via an `IntersectionObserver`), so the WebGL library is fetched off the critical path and never blocks first paint.
 
@@ -241,7 +241,7 @@ Only client-exposed variables may use the `VITE_` prefix; these are embedded in 
 | Variable | Scope | Required | Purpose |
 | --- | --- | --- | --- |
 | `VITE_SITE_URL` | Client / build | Optional | Preferred canonical HTTPS origin used for `canonical` tags, `sitemap.xml`, `robots.txt` and JSON-LD. If unset, the build falls back to `APP_URL`, then to the default production URL. Set this to the real domain before deploying. |
-| `VITE_GOOGLE_MAPS_API_KEY` | Client | Optional | Google Maps JavaScript API key for the Bulawayo campus panel. The page renders without it; when used, the key must be restricted to browser/referrer usage. |
+| Map tiles | — | None | The campus map uses keyless OpenStreetMap/Esri raster tiles via Leaflet, so no map API key, account or billing is required. |
 | `APP_URL` | Build / hosting | Optional | Hosting URL often injected automatically by the deployment platform. Used only as a fallback origin when `VITE_SITE_URL` is not set; sandbox preview hosts are ignored. |
 
 `.env.example` also contains a legacy `GEMINI_API_KEY` placeholder inherited from the original project scaffold. It is **not referenced anywhere in the application source** and can be ignored.
@@ -315,7 +315,7 @@ The website was designed and engineered by Mgcini Shaun Moyo **for** Growing Min
 - **Editing workflow.** After any change to routes, copy or metadata, run `npm run lint && npm run build && npm run test:seo` before shipping.
 - **Legacy scaffold file.** `metadata.json` retains a `MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API` capability flag from the original project scaffold. No Gemini or other server-side AI capability is used by this website.
 - **Non-fatal build warnings.** The build may report a Vite note about `__dirname` in `vite.config.ts` (a future config-loader change) and a chunk-size warning for the deferred `vendor-three` chunk. Neither affects the production output.
-- **Google Maps key.** The campus panel renders even without `VITE_GOOGLE_MAPS_API_KEY`; when a key is supplied, restrict it by HTTP referrer.
+- **Keyless campus map.** The campus panel uses OpenStreetMap/Esri tiles through Leaflet and requires no API key or third-party account; attribution is rendered automatically on the map.
 
 ---
 

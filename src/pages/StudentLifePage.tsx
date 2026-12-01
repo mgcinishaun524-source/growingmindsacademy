@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, Maximize2 } from 'lucide-react';
 import {
+  GRADUATION_2026,
   MEDIA_ASSETS,
   SCHOOL_IDENTITY,
   STUDENT_LIFE_PILLARS,
@@ -17,7 +18,22 @@ interface StudentLifePageProps {
   onNavigate: (page: PageId) => void;
 }
 
-type LifeFilter = 'all' | 'Sports' | 'Creative Arts' | 'Music' | 'Campus & Clubs';
+type LifeFilter =
+  | 'all'
+  | 'Sports'
+  | 'Creative Arts'
+  | 'Music'
+  | 'Campus & Clubs'
+  | 'Graduation';
+
+const LIFE_FILTER_TABS: LifeFilter[] = [
+  'all',
+  'Sports',
+  'Creative Arts',
+  'Music',
+  'Campus & Clubs',
+  'Graduation',
+];
 
 export const StudentLifePage: React.FC<StudentLifePageProps> = ({
   onNavigate,
@@ -26,6 +42,7 @@ export const StudentLifePage: React.FC<StudentLifePageProps> = ({
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const filteredPillars = STUDENT_LIFE_PILLARS.filter((item) => {
+    if (filter === 'Graduation') return false;
     if (filter === 'all') return true;
     if (filter === 'Campus & Clubs') {
       return (
@@ -36,13 +53,31 @@ export const StudentLifePage: React.FC<StudentLifePageProps> = ({
     return item.title === filter;
   });
 
-  const lightboxItems: LightboxItem[] = filteredPillars.map((pillar) => ({
+  const showGraduation = filter === 'all' || filter === 'Graduation';
+
+  const pillarLightboxItems: LightboxItem[] = filteredPillars.map((pillar) => ({
     src: pillar.image.src,
     alt: pillar.image.alt,
     category: pillar.category,
     title: pillar.title,
     description: pillar.description,
   }));
+
+  const graduationLightboxItems: LightboxItem[] = GRADUATION_2026.images.map(
+    (image, idx) => ({
+      src: image.src,
+      alt: image.alt,
+      category: GRADUATION_2026.category,
+      title: `${GRADUATION_2026.title} · Moment ${idx + 1} of ${GRADUATION_2026.images.length}`,
+      description: GRADUATION_2026.description,
+    })
+  );
+
+  const graduationOffset = pillarLightboxItems.length;
+
+  const lightboxItems: LightboxItem[] = showGraduation
+    ? [...pillarLightboxItems, ...graduationLightboxItems]
+    : pillarLightboxItems;
 
   const scrollToPillars = () => {
     const el = document.getElementById('student-life-pillars');
@@ -57,8 +92,8 @@ export const StudentLifePage: React.FC<StudentLifePageProps> = ({
       <InnerPageHero
         title="Character, artistry, and movement beyond the desk."
         description="Life at Growing Minds Academy extends across sports fields, creative studios, musical ensembles, and seasonal school gatherings that invite every learner to participate fully."
-        imageSrc={MEDIA_ASSETS.artsMusic.src}
-        imageAlt={MEDIA_ASSETS.artsMusic.alt}
+        imageSrc={MEDIA_ASSETS.studentCommunity.src}
+        imageAlt={MEDIA_ASSETS.studentCommunity.alt}
         primaryAction={{
           label: 'Enquire for 2027 Admissions',
           href: getRouteHref('admissions'),
@@ -70,9 +105,7 @@ export const StudentLifePage: React.FC<StudentLifePageProps> = ({
           onClick: scrollToPillars,
         }}
         footerLabel={`Filter Experiences · ${SCHOOL_IDENTITY.location}`}
-        footerItems={(
-          ['all', 'Sports', 'Creative Arts', 'Music', 'Campus & Clubs'] as LifeFilter[]
-        ).map((tab) => ({
+        footerItems={LIFE_FILTER_TABS.map((tab) => ({
           label: tab === 'all' ? 'All Experiences' : tab,
           active: filter === tab,
           onClick: () => {
@@ -140,6 +173,78 @@ export const StudentLifePage: React.FC<StudentLifePageProps> = ({
                 </article>
               );
             })}
+
+            {showGraduation && (
+              <>
+                <article className="grid grid-cols-1 gap-8 pb-16 lg:grid-cols-12 lg:items-center lg:gap-14">
+                  <div className="lg:col-span-7 lg:order-1">
+                    <button
+                      type="button"
+                      onClick={() => setLightboxIndex(graduationOffset)}
+                      aria-label="Inspect ECD Graduation 2026 photography"
+                      className="group relative block w-full text-left cursor-pointer"
+                    >
+                      <EditorialImage
+                        src={GRADUATION_2026.images[0].src}
+                        alt={GRADUATION_2026.images[0].alt}
+                        caption={`${GRADUATION_2026.images[0].caption} · Click to inspect`}
+                        slotLabel="ECD Graduation 2026"
+                        aspectClassName="aspect-[16/10]"
+                      />
+                      <span className="gma-glass-1 absolute top-4 right-4 inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] font-semibold text-[#14264A] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                        <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                        <span>Inspect Plate</span>
+                      </span>
+                    </button>
+                  </div>
+
+                  <RevealBlock
+                    delay={0.05}
+                    className="lg:col-span-5 lg:order-2"
+                  >
+                    <p className="text-xs font-semibold tracking-wide text-[#C9A45C] tabular-nums">
+                      ECD Class of 2026 · {GRADUATION_2026.category}
+                    </p>
+                    <h2 className="mt-2.5 font-display text-3xl sm:text-4xl font-semibold text-[#14264A]">
+                      {GRADUATION_2026.title}
+                    </h2>
+                    <p className="mt-4 text-base leading-[1.75] text-[#17243A]/80">
+                      {GRADUATION_2026.description}
+                    </p>
+                    <a
+                      href={getRouteHref('admissions')}
+                      onClick={(e) => {
+                        if (!isPlainNavigationClick(e)) return;
+                        e.preventDefault();
+                        onNavigate('admissions');
+                      }}
+                      className="gma-btn-navy mt-6 inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold cursor-pointer"
+                    >
+                      <span>{GRADUATION_2026.ctaLabel}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </RevealBlock>
+                </article>
+
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                  {GRADUATION_2026.images.map((image, idx) => (
+                    <button
+                      key={image.src}
+                      type="button"
+                      onClick={() => setLightboxIndex(graduationOffset + idx)}
+                      aria-label={`Inspect ${image.alt}`}
+                      className="group relative block w-full text-left cursor-pointer"
+                    >
+                      <EditorialImage
+                        src={image.src}
+                        alt={image.alt}
+                        aspectClassName="aspect-[3/4]"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </div>
       </section>
@@ -174,13 +279,13 @@ export const StudentLifePage: React.FC<StudentLifePageProps> = ({
 
             <div className="lg:col-span-6 grid grid-cols-2 gap-4">
               <EditorialImage
-                src={MEDIA_ASSETS.athletics.src}
-                alt={MEDIA_ASSETS.athletics.alt}
+                src={MEDIA_ASSETS.studentLifeSports.src}
+                alt={MEDIA_ASSETS.studentLifeSports.alt}
                 aspectClassName="aspect-[4/3]"
               />
               <EditorialImage
-                src={MEDIA_ASSETS.artsMusic.src}
-                alt={MEDIA_ASSETS.artsMusic.alt}
+                src={MEDIA_ASSETS.musicEnsemble.src}
+                alt={MEDIA_ASSETS.musicEnsemble.alt}
                 aspectClassName="aspect-[4/3]"
               />
             </div>

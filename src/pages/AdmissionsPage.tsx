@@ -36,8 +36,8 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
       <InnerPageHero
         title="Begin your child’s 2027 journey with us."
         description="Enrolment enquiries for the 2027 academic year at Growing Minds Academy are now open across Toddler, ECD A, ECD B, and Primary School. Reach our Bulawayo admissions desk directly by form, WhatsApp, phone, or email."
-        imageSrc={MEDIA_ASSETS.primaryStudy.src}
-        imageAlt={MEDIA_ASSETS.primaryStudy.alt}
+        imageSrc={MEDIA_ASSETS.primaryReading.src}
+        imageAlt={MEDIA_ASSETS.primaryReading.alt}
         primaryAction={{
           label: 'Complete Enquiry Form',
           href: '#admissions-form',

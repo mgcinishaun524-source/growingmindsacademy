@@ -7,3 +7,9 @@ coverage/
 .env*
 !.env.example
 *.zip
+
+# Local, non-source drop folders: raw photo dumps, HR/payroll documents and
+# phone-app caches. Must never be committed or pushed.
+/images/
+Download/
+SHAREit/

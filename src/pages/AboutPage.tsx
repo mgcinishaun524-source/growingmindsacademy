@@ -32,8 +32,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       <InnerPageHero
         title="Built for attentive, forward-looking beginnings."
         description="Growing Minds Academy (GMA) is a private educational institution in Bulawayo dedicated to early childhood development and primary education that honours both timeless academic discipline and modern technological fluency."
-        imageSrc={MEDIA_ASSETS.heroCampus.src}
-        imageAlt={MEDIA_ASSETS.heroCampus.alt}
+        imageSrc={MEDIA_ASSETS.campusCourtyard.src}
+        imageAlt={MEDIA_ASSETS.campusCourtyard.alt}
         primaryAction={{
           label: 'Arrange a Campus Visit',
           href: getRouteHref('admissions'),
@@ -79,9 +79,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
               <EditorialImage
-                src={MEDIA_ASSETS.heroCampus.src}
-                alt={MEDIA_ASSETS.heroCampus.alt}
-                caption="Architectural Campus Environment · Ready for verified GMA campus photography"
+                src={MEDIA_ASSETS.campusGrounds.src}
+                alt={MEDIA_ASSETS.campusGrounds.alt}
+                caption={MEDIA_ASSETS.campusGrounds.caption}
                 slotLabel="Campus Story Slot 01"
                 aspectClassName="aspect-[16/10]"
                 priority
@@ -252,15 +252,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             </div>
             <div className="lg:col-span-7 grid grid-cols-1 gap-6 sm:grid-cols-2">
               <EditorialImage
-                src={MEDIA_ASSETS.earlyYears.src}
-                alt={MEDIA_ASSETS.earlyYears.alt}
-                caption="Early Years Environment"
+                src={MEDIA_ASSETS.campusLifeA.src}
+                alt={MEDIA_ASSETS.campusLifeA.alt}
+                caption="Campus Life"
                 aspectClassName="aspect-[4/3]"
               />
               <EditorialImage
-                src={MEDIA_ASSETS.primaryStudy.src}
-                alt={MEDIA_ASSETS.primaryStudy.alt}
-                caption="Primary Study & Mentorship"
+                src={MEDIA_ASSETS.campusLifeB.src}
+                alt={MEDIA_ASSETS.campusLifeB.alt}
+                caption="Learners at School"
                 aspectClassName="aspect-[4/3]"
               />
             </div>
