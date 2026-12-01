@@ -13,6 +13,7 @@ import { StudentLifePage } from './pages/StudentLifePage';
 import { AdmissionsPage } from './pages/AdmissionsPage';
 import { ContactPage } from './pages/ContactPage';
 import { SeoHeadSync } from './seo/SeoHeadSync';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { isPlainNavigationClick } from './lib/navigation';
 import {
   getRouteHref,
@@ -128,6 +129,7 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col bg-[#FAFAF7] text-[#17243A]">
       <SeoHeadSync currentPage={currentPage} isNotFound={isNotFound} />
+      <SpeedInsights />
 
       <a
         href="#main-content"
