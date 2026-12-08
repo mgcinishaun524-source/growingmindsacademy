@@ -36,19 +36,3 @@ export interface InnovationDiscipline {
   description: string;
   practicalFocus: string;
 }
-
-export interface LeadershipPlaceholder {
-  index: string;
-  roleTitle: string;
-  namePlaceholder: string;
-  bioPlaceholder: string;
-  statusLabel: string;
-}
-
-export interface SocialLinkConfig {
-  id: string;
-  platform: string;
-  handlePlaceholder: string;
-  href: string | null;
-  statusNote: string;
-}

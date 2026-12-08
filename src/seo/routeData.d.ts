@@ -39,7 +39,6 @@ export declare const VERIFIED_SCHOOL: {
   emailHref: string;
   admissionsYear: string;
   logoPath: string;
-  facebookUrl: string;
   programmes: string[];
   strengths: string[];
 };

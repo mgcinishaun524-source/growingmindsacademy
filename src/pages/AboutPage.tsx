@@ -2,13 +2,11 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import {
   CORE_VALUES,
-  LEADERSHIP_PLACEHOLDERS,
   MEDIA_ASSETS,
   SCHOOL_IDENTITY,
 } from '../data/academyData';
 import { PageId } from '../types/navigation';
 import { EditorialImage } from '../components/EditorialImage';
-import { CrestMark } from '../components/CrestMark';
 import { BrandWordmark } from '../components/BrandWordmarkText';
 import { InnerPageHero } from '../components/InnerPageHero';
 import { getRouteHref } from '../seo/routeData.mjs';
@@ -63,12 +61,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             label: 'Core Values',
             href: '#about-values',
             onClick: () => scrollToSection('about-values'),
-          },
-          {
-            sublabel: '05',
-            label: 'Leadership',
-            href: '#about-leadership',
-            onClick: () => scrollToSection('about-leadership'),
           },
         ]}
       />
@@ -172,70 +164,19 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* Leadership Section with Honest Verified-Information Placeholders */}
-      <section id="about-leadership" className="scroll-mt-20 border-b border-[#14264A]/12 bg-[#FAFAF7] py-16 sm:py-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col gap-4 border-b border-[#14264A]/12 pb-8 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="text-xs font-semibold tracking-wide text-[#C9A45C] tabular-nums">
-                05. Academic Leadership
-              </p>
-              <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#14264A]">
-                School Leadership Directory
-              </h2>
-            </div>
-            <p className="max-w-md text-xs sm:text-sm text-[#17243A]/70">
-              In keeping with our commitment to accuracy, verified names, portraits, and credentials are populated here strictly from confirmed school records.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {LEADERSHIP_PLACEHOLDERS.map((leader) => (
-              <article
-                key={leader.index}
-                className="gma-surface-elevated flex flex-col justify-between p-7"
-              >
-                <div>
-                  <div className="mb-6 flex aspect-[4/3] flex-col items-center justify-center rounded-[16px] border border-[#14264A]/10 bg-[#E9E8E2]/65 p-6 text-center shadow-[inset_0_1px_2px_rgba(16,29,55,0.05)]">
-                    <CrestMark variant="navy" className="h-9 w-9 opacity-60" />
-                    <span className="mt-3 text-xs font-medium text-[#14264A]/70">
-                      Portrait Placeholder · {leader.index}
-                    </span>
-                  </div>
-                  <p className="text-xs font-semibold text-[#C9A45C]">
-                    {leader.roleTitle}
-                  </p>
-                  <h3 className="mt-1.5 font-display text-lg font-semibold text-[#14264A]">
-                    {leader.namePlaceholder}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#17243A]/70">
-                    {leader.bioPlaceholder}
-                  </p>
-                </div>
-
-                <p className="mt-6 border-t border-[#14264A]/10 pt-3 text-xs text-[#17243A]/55">
-                  {leader.statusLabel}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Photographic Storytelling Dual Frame */}
       <section className="py-16 sm:py-24 bg-[#FFFFFF]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
               <p className="text-xs font-semibold tracking-wide text-[#C9A45C] tabular-nums">
-                06. Daily Life in Focus
+                05. Daily Life in Focus
               </p>
               <h2 className="mt-2 font-display text-3xl font-semibold text-[#14264A]">
                 Spaces shaped for calm concentration and joyful discovery.
               </h2>
               <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#17243A]/75">
-                Every image area across this platform is structured so authentic{' '}
-                <BrandWordmark className="text-[#14264A]" /> photography can be updated seamlessly as school terms unfold.
+                Learning at <BrandWordmark className="text-[#14264A]" /> takes place in calm environments designed to support concentration, collaboration, and joyful discovery.
               </p>
               <a
                 href={getRouteHref('admissions')}

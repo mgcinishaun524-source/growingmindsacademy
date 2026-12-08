@@ -62,19 +62,19 @@ const LIFE_AT_GMA_HELIX_ITEMS: DitherHelixItem[] = [
 const INNOVATION_CARD_DECK = [
   {
     shortLabel: 'Robotics',
-    tag: 'Hardware Lab',
+    tag: 'Robotics Hardware',
     image: MEDIA_ASSETS.roboticsLab.src,
     alt: MEDIA_ASSETS.roboticsLab.alt,
   },
   {
     shortLabel: 'Coding',
-    tag: 'Logic Studio',
+    tag: 'Logic & Code',
     image: MEDIA_ASSETS.primaryStudy.src,
     alt: MEDIA_ASSETS.primaryStudy.alt,
   },
   {
     shortLabel: 'ICT',
-    tag: 'Core Systems',
+    tag: 'Digital Skills',
     image: MEDIA_ASSETS.campusCourtyard.src,
     alt: MEDIA_ASSETS.campusCourtyard.alt,
   },

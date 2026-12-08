@@ -142,7 +142,7 @@ export const EditorialImage: React.FC<EditorialImageProps> = ({
           >
             <CrestMark variant="light" className="mb-4 h-10 w-10 opacity-90" />
             <p className="font-display text-sm font-medium tracking-wide text-[#FAFAF7]">
-              {slotLabel || 'Growing Minds Academy Photography Slot'}
+              {slotLabel || 'Growing Minds Academy'}
             </p>
             <p className="mt-1.5 max-w-xs text-xs text-[#FAFAF7]/70">
               {alt}

@@ -1,9 +1,7 @@
 import {
   InnovationDiscipline,
-  LeadershipPlaceholder,
   NavItem,
   ProgrammeInfo,
-  SocialLinkConfig,
 } from '../types/navigation';
 
 export const SCHOOL_IDENTITY = {
@@ -86,7 +84,7 @@ export const MEDIA_ASSETS = {
     width: 810,
     height: 1080,
     alt: 'Learners working with robotics and coding kits at Growing Minds Academy',
-    caption: 'Fig. 06 — Robotics, Coding & Practical Technology Studio',
+    caption: 'Fig. 06 — Robotics, Coding & Practical Technology Learning',
   },
   artsMusic: {
     src: '/src/assets/images/gma_creative_arts.jpg',
@@ -245,24 +243,24 @@ export const MEDIA_ASSETS = {
     webpSrc: '/src/assets/images/gma_deck_robotics.webp',
     width: 1280,
     height: 848,
-    alt: 'Robotics hardware lab at Growing Minds Academy',
-    caption: 'Fig. 26 — Robotics Hardware Lab',
+    alt: 'Robotics and coding learning at Growing Minds Academy',
+    caption: 'Fig. 26 — Robotics & Coding Learning',
   },
   deckCoding: {
     src: '/src/assets/images/gma_deck_coding.jpg',
     webpSrc: '/src/assets/images/gma_deck_coding.webp',
     width: 1280,
     height: 848,
-    alt: 'Coding and logic studio at Growing Minds Academy',
-    caption: 'Fig. 27 — Coding Logic Studio',
+    alt: 'Coding and logic learning at Growing Minds Academy',
+    caption: 'Fig. 27 — Coding & Logic',
   },
   deckIct: {
     src: '/src/assets/images/gma_deck_ict.jpg',
     webpSrc: '/src/assets/images/gma_deck_ict.webp',
     width: 1280,
     height: 848,
-    alt: 'ICT and computing at Growing Minds Academy',
-    caption: 'Fig. 28 — ICT Core Systems',
+    alt: 'ICT and digital literacy learning at Growing Minds Academy',
+    caption: 'Fig. 28 — ICT & Digital Literacy',
   },
   deckDigital: {
     src: '/src/assets/images/gma_deck_digital.jpg',
@@ -390,8 +388,8 @@ export const ACADEMIC_PROGRAMMES: ProgrammeInfo[] = [
     imageWidth: MEDIA_ASSETS.programmeToddler.width,
     imageHeight: MEDIA_ASSETS.programmeToddler.height,
     imageAlt: MEDIA_ASSETS.programmeToddler.alt,
-    imageCaption: 'Early Years Environment · Ready for verified GMA Toddler photography',
-    photoSlotNote: 'Photography Slot 01 · Toddler Studio',
+    imageCaption: 'Early Years Learning Environment',
+    photoSlotNote: 'Toddler Programme',
   },
   {
     id: 'ecd-a',
@@ -412,8 +410,8 @@ export const ACADEMIC_PROGRAMMES: ProgrammeInfo[] = [
     imageWidth: MEDIA_ASSETS.programmeEcdA.width,
     imageHeight: MEDIA_ASSETS.programmeEcdA.height,
     imageAlt: 'ECD A tactile classroom environment with natural wooden learning materials',
-    imageCaption: 'ECD A Learning Studio · Ready for verified GMA ECD A photography',
-    photoSlotNote: 'Photography Slot 02 · ECD A Classroom',
+    imageCaption: 'ECD A Learning Environment',
+    photoSlotNote: 'ECD A Programme',
   },
   {
     id: 'ecd-b',
@@ -434,8 +432,8 @@ export const ACADEMIC_PROGRAMMES: ProgrammeInfo[] = [
     imageWidth: MEDIA_ASSETS.programmeEcdB.width,
     imageHeight: MEDIA_ASSETS.programmeEcdB.height,
     imageAlt: 'Creative learning studio supporting expressive communication and music',
-    imageCaption: 'ECD B Creative & Readiness Studio · Ready for verified GMA ECD B photography',
-    photoSlotNote: 'Photography Slot 03 · ECD B Readiness',
+    imageCaption: 'ECD B Readiness & Expression',
+    photoSlotNote: 'ECD B Programme',
   },
   {
     id: 'primary',
@@ -456,8 +454,8 @@ export const ACADEMIC_PROGRAMMES: ProgrammeInfo[] = [
     imageWidth: MEDIA_ASSETS.primaryStudy.width,
     imageHeight: MEDIA_ASSETS.primaryStudy.height,
     imageAlt: MEDIA_ASSETS.primaryStudy.alt,
-    imageCaption: 'Primary School Learning Environment · Ready for verified GMA Primary photography',
-    photoSlotNote: 'Photography Slot 04 · Primary Classroom',
+    imageCaption: 'Primary School Learning Environment',
+    photoSlotNote: 'Primary School Programme',
   },
 ];
 
@@ -589,57 +587,6 @@ export const CORE_VALUES = [
     title: 'Future Readiness',
     description:
       'Through practical robotics, coding, and digital literacy, learners grow comfortable shaping technology rather than merely consuming it.',
-  },
-];
-
-export const LEADERSHIP_PLACEHOLDERS: LeadershipPlaceholder[] = [
-  {
-    index: '01',
-    roleTitle: 'Head of Academy / Principal',
-    namePlaceholder: 'Verified Leadership Profile Pending',
-    bioPlaceholder:
-      'Official name, portrait photography, and verified academic leadership biography will be published here following institutional confirmation.',
-    statusLabel: 'Awaiting Verified School Biography',
-  },
-  {
-    index: '02',
-    roleTitle: 'Head of Early Childhood Development (Toddler & ECD)',
-    namePlaceholder: 'Verified Leadership Profile Pending',
-    bioPlaceholder:
-      'Dedicated space reserved for verified Early Years leadership credentials, portrait, and welcome note to families.',
-    statusLabel: 'Awaiting Verified School Biography',
-  },
-  {
-    index: '03',
-    roleTitle: 'Primary & Innovation Coordinator',
-    namePlaceholder: 'Verified Leadership Profile Pending',
-    bioPlaceholder:
-      'Reserved for verified Primary School and Robotics/ICT academic coordination details.',
-    statusLabel: 'Awaiting Verified School Biography',
-  },
-];
-
-export const SOCIAL_LINKS_CONFIG: SocialLinkConfig[] = [
-  {
-    id: 'facebook',
-    platform: 'Facebook',
-    handlePlaceholder: 'facebook.com/growingmindsacademy',
-    href: 'https://www.facebook.com/growingmindsacademy',
-    statusNote: 'Official Page',
-  },
-  {
-    id: 'instagram',
-    platform: 'Instagram',
-    handlePlaceholder: '@growingmindsacademy (Link Pending)',
-    href: null,
-    statusNote: 'Configurable placeholder · Add verified URL',
-  },
-  {
-    id: 'linkedin',
-    platform: 'LinkedIn',
-    handlePlaceholder: 'Growing Minds Academy Bulawayo (Link Pending)',
-    href: null,
-    statusNote: 'Configurable placeholder · Add verified URL',
   },
 ];
 

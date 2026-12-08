@@ -35,7 +35,6 @@ const DROPDOWN_GROUPS: Partial<Record<PageId, DropdownSubItem[]>> = {
     { index: '01', label: 'Our Story & Philosophy', sectionId: 'about-story' },
     { index: '02', label: 'Vision & Mission', sectionId: 'about-mission' },
     { index: '03', label: 'Core Values', sectionId: 'about-values' },
-    { index: '04', label: 'School Leadership', sectionId: 'about-leadership' },
   ],
   academics: ACADEMIC_PROGRAMMES.map((prog) => ({
     index: prog.index,

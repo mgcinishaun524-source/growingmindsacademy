@@ -20,7 +20,6 @@ export const VERIFIED_SCHOOL = {
   emailHref: 'mailto:growingmindsacademyinfor@gmail.com',
   admissionsYear: '2027',
   logoPath: '/favicon.svg',
-  facebookUrl: 'https://www.facebook.com/growingmindsacademy',
   programmes: ['Toddler', 'ECD A', 'ECD B', 'Primary School'],
   strengths: [
     'Robotics',
@@ -433,7 +432,6 @@ export function buildJsonLdGraph(siteOrigin, pageId) {
           ...VERIFIED_SCHOOL.programmes,
           ...VERIFIED_SCHOOL.strengths,
         ],
-        sameAs: [VERIFIED_SCHOOL.facebookUrl],
       },
       {
         '@type': 'Person',
