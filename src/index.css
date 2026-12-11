@@ -32,12 +32,8 @@
       0 24px 52px -14px rgba(10, 18, 35, 0.24);
 
     /* Typography Tokens */
-    --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
-    /* Modern, iOS-style display stack: real SF Pro on Apple devices, Segoe UI
-       on Windows, with zero web-font download. */
-    --font-display:
-      system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue',
-      Arial, sans-serif;
+    --font-sans: 'Chillax', system-ui, -apple-system, sans-serif;
+    --font-display: 'Chillax', system-ui, -apple-system, sans-serif;
 
     /* Material Timing */
     --gma-ease-material: cubic-bezier(0.22, 1, 0.36, 1);
@@ -46,14 +42,24 @@
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    font-family: 'Chillax', system-ui, -apple-system, sans-serif;
     background-color: var(--gma-warm-white);
     color: var(--gma-text);
     overflow-x: clip;
   }
 
   body {
+    font-family: var(--font-sans);
     overflow-x: clip;
+  }
+
+  #root,
+  button,
+  input,
+  optgroup,
+  select,
+  textarea {
+    font-family: var(--font-sans);
   }
 
   h1, h2, h3, h4, h5, h6, .font-display {

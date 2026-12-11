@@ -843,7 +843,7 @@ export default function PushpinTearFooter({
   pinColor = "#C9A45C",
   seed = 7,
   height = "clamp(760px, 95svh, 960px)",
-  fontSans = "var(--font-sans, 'Manrope', ui-sans-serif, system-ui, sans-serif)",
+  fontSans = "var(--font-sans, 'Chillax', ui-sans-serif, system-ui, sans-serif)",
   showCritters = true,
   critters,
   dropLabel = "Drop critters again",

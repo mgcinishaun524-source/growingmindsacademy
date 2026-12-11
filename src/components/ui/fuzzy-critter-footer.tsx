@@ -57,7 +57,7 @@ export type FuzzyCritterFooterProps = {
 }
 
 const CSS =
-  ".fcf-root{--fcf-bg:var(--color-background,#101D37);--fcf-fg:var(--color-foreground,#FAFAF7);--fcf-muted:var(--color-muted-foreground,rgba(250,250,247,.66));--fcf-border:var(--color-border,rgba(250,250,247,.14));--fcf-primary:var(--color-primary,#C9A45C);position:relative;overflow:hidden;width:100%;box-sizing:border-box;padding:72px clamp(20px,5vw,64px) 0;border-top:1px solid var(--fcf-border);background:var(--fcf-bg);color:var(--fcf-fg);font-family:var(--font-sans,'Manrope',ui-sans-serif,system-ui,-apple-system,sans-serif);-webkit-font-smoothing:antialiased}" +
+  ".fcf-root{--fcf-bg:var(--color-background,#101D37);--fcf-fg:var(--color-foreground,#FAFAF7);--fcf-muted:var(--color-muted-foreground,rgba(250,250,247,.66));--fcf-border:var(--color-border,rgba(250,250,247,.14));--fcf-primary:var(--color-primary,#C9A45C);position:relative;overflow:hidden;width:100%;box-sizing:border-box;padding:72px clamp(20px,5vw,64px) 0;border-top:1px solid var(--fcf-border);background:var(--fcf-bg);color:var(--fcf-fg);font-family:var(--font-sans,'Chillax',ui-sans-serif,system-ui,-apple-system,sans-serif);-webkit-font-smoothing:antialiased}" +
   ".fcf-root *,.fcf-root *::before,.fcf-root *::after{box-sizing:border-box}" +
   ".fcf-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:48px}" +
   ".fcf-name{margin:0;font-family:var(--font-display,system-ui,sans-serif);font-size:24px;line-height:1.2;font-weight:400;letter-spacing:.015em;color:var(--fcf-fg)}" +
