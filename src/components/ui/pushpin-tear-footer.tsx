@@ -759,7 +759,9 @@ const DEFAULT_COLUMNS: FooterColumn[] = [
     title: "programmes",
     links: [
       { label: "Toddler & ECD A", href: "#academics" },
-      { label: "ECD B & Primary", href: "#academics" },
+      { label: "ECD A & B — $250", href: "#academics" },
+      { label: "Grades 1–7 — $300", href: "#academics" },
+      { label: "Boarding — $400", href: "#admissions" },
       { label: "Robotics & Coding", href: "#innovation" },
       { label: "Contact Office", href: "#contact" },
     ],

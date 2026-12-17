@@ -95,6 +95,17 @@ export const AcademicsPage: React.FC<AcademicsPageProps> = ({ onNavigate }) => {
                       {renderBrandText(prog.editorialDetail)}
                     </p>
 
+                    {prog.fee && (
+                      <div className="mt-6 inline-flex items-baseline gap-2 rounded-[12px] border border-[#14264A]/12 bg-[#FFFFFF] px-4 py-3">
+                        <span className="text-xs font-semibold text-[#243D70]">
+                          {prog.feeLabel}
+                        </span>
+                        <span className="font-display text-2xl font-semibold text-[#14264A] tabular-nums">
+                          {prog.fee}
+                        </span>
+                      </div>
+                    )}
+
                     <div className="mt-8 border-t border-[#14264A]/12 pt-6">
                       <p className="text-xs font-semibold tracking-wide text-[#14264A] mb-3">
                         Developmental Focus

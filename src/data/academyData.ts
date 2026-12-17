@@ -396,6 +396,8 @@ export const ACADEMIC_PROGRAMMES: ProgrammeInfo[] = [
     index: '02',
     title: 'ECD A',
     stageLabel: 'Foundations of Curiosity',
+    fee: '$250',
+    feeLabel: 'ECD fee',
     summary:
       'Structured play-based inquiry that builds early communication, pre-numeracy thinking, fine motor coordination, and cooperative habits.',
     editorialDetail:
@@ -418,6 +420,8 @@ export const ACADEMIC_PROGRAMMES: ProgrammeInfo[] = [
     index: '03',
     title: 'ECD B',
     stageLabel: 'Readiness & Expression',
+    fee: '$250',
+    feeLabel: 'ECD fee',
     summary:
       'Bridging early childhood discovery with purposeful school readiness through literacy foundations, logical reasoning, and collaborative projects.',
     editorialDetail:
@@ -440,6 +444,8 @@ export const ACADEMIC_PROGRAMMES: ProgrammeInfo[] = [
     index: '04',
     title: 'Primary School',
     stageLabel: 'Depth, Discipline & Discovery',
+    fee: '$300',
+    feeLabel: 'Grades 1–7 fee',
     summary:
       'A disciplined yet inquisitive primary education uniting core literacy and numeracy with robotics, coding, creative arts, and athletics.',
     editorialDetail:
@@ -543,6 +549,14 @@ export const STUDENT_LIFE_PILLARS = [
       'Purposeful clubs and afternoon pursuits that allow learners to explore emerging interests alongside peers and mentors.',
     image: MEDIA_ASSETS.pillarClubs,
   },
+  {
+    index: '06',
+    category: 'Residential Care',
+    title: 'Boarding',
+    description:
+      'A new residential option for learners who need accommodation close to campus. Boarding availability, facilities, supervision, and programme details are confirmed directly through the admissions office.',
+    image: MEDIA_ASSETS.campusGrounds,
+  },
 ] as const;
 
 export const GRADUATION_2026 = {
@@ -616,6 +630,24 @@ export const ADMISSIONS_REASONS = [
       'Open, personal communication with parents from first enquiry through campus visits and learner placement.',
   },
 ];
+
+export const SCHOOL_FEES = [
+  {
+    category: 'ECD',
+    audience: 'ECD A & ECD B',
+    amount: '$250',
+  },
+  {
+    category: 'Primary',
+    audience: 'Grades 1–7',
+    amount: '$300',
+  },
+  {
+    category: 'Boarding',
+    audience: 'Boarding Facility',
+    amount: '$400',
+  },
+] as const;
 
 export function buildWhatsAppUrl(customMessage?: string): string {
   const defaultMsg =

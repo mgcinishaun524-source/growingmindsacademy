@@ -750,6 +750,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   ))}
                 </ul>
 
+                {activeStage.fee && (
+                  <p className="mt-5 text-sm font-semibold text-[#14264A] tabular-nums">
+                    {activeStage.feeLabel} · {activeStage.fee}
+                  </p>
+                )}
+
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <a
                     href={getRouteHref('admissions')}

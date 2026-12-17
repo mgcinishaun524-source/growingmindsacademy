@@ -6,6 +6,7 @@ import {
   buildWhatsAppUrl,
   MEDIA_ASSETS,
   SCHOOL_IDENTITY,
+  SCHOOL_FEES,
 } from '../data/academyData';
 import { AdmissionsEnquiryForm } from '../components/AdmissionsEnquiryForm';
 import { BrandWordmark } from '../components/BrandWordmarkText';
@@ -35,7 +36,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
       {/* 2027 Campaign Header */}
       <InnerPageHero
         title="Begin your child’s 2027 journey with us."
-        description="Enrolment enquiries for the 2027 academic year at Growing Minds Academy are now open across Toddler, ECD A, ECD B, and Primary School. Reach our Bulawayo admissions desk directly by form, WhatsApp, phone, or email."
+        description="Enrolment enquiries for the 2027 academic year are open across Toddler, ECD A, ECD B, Primary School, and our new Boarding Facility. Reach our Bulawayo admissions desk directly by form, WhatsApp, phone, or email."
         imageSrc={MEDIA_ASSETS.primaryReading.src}
         imageAlt={MEDIA_ASSETS.primaryReading.alt}
         primaryAction={{
@@ -102,8 +103,37 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                       <p className="mt-1.5 text-xs leading-relaxed text-[#17243A]/70">
                         {prog.summary}
                       </p>
+                      {prog.fee && (
+                        <p className="mt-2 text-xs font-semibold text-[#14264A] tabular-nums">
+                          {prog.feeLabel} · {prog.fee}
+                        </p>
+                      )}
                     </li>
                   ))}
+                  <li className="py-4 last:pb-0">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="font-display text-base font-semibold text-[#14264A]">
+                        <span className="mr-2.5 text-xs text-[#C9A45C] tabular-nums">
+                          05
+                        </span>
+                        Boarding Facility
+                      </h3>
+                      <a
+                        href="#admissions-form"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          scrollToForm();
+                        }}
+                        className="gma-btn-glass-light gma-btn-compact px-3 py-1 text-xs font-semibold whitespace-nowrap cursor-pointer"
+                      >
+                        Enquire
+                      </a>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#17243A]/70">
+                      A supervised residential option for learners in our 2027 intake.
+                      <span className="ml-2 font-semibold text-[#14264A]">$400 fee</span>
+                    </p>
+                  </li>
                 </ul>
               </div>
 
@@ -115,7 +145,7 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
                   Speak With Our Office
                 </h2>
                 <p className="mt-2 text-xs leading-relaxed text-[#17243A]/70">
-                  Official 2027 fee schedules, age-placement guidance, and enrolment documents are provided directly by our admissions team upon enquiry.
+                  Enquire directly for Toddler fees, age placement, boarding details, and enrolment documents.
                 </p>
 
                 <dl className="mt-6 space-y-4 text-sm">
@@ -145,6 +175,44 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 2027 Fee Schedule */}
+      <section className="border-b border-[#14264A]/12 bg-[#FFFFFF] py-16 sm:py-20">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-wide text-[#C9A45C]">
+              2027 Fee Schedule
+            </p>
+            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold text-[#14264A]">
+              Simple, clear programme fees.
+            </h2>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 overflow-hidden rounded-[18px] border border-[#14264A]/12 md:grid-cols-3">
+            {SCHOOL_FEES.map((fee, index) => (
+              <div
+                key={fee.category}
+                className={`p-7 sm:p-8 ${
+                  index > 0 ? 'border-t border-[#14264A]/12 md:border-l md:border-t-0' : ''
+                }`}
+              >
+                <p className="text-xs font-semibold tracking-wide text-[#243D70]">
+                  {fee.category}
+                </p>
+                <p className="mt-3 text-sm text-[#17243A]/70">{fee.audience}</p>
+                <p className="mt-2 font-display text-4xl font-semibold text-[#14264A] tabular-nums">
+                  {fee.amount}
+                </p>
+                <p className="mt-1 text-xs text-[#17243A]/55">fee</p>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-5 text-xs leading-relaxed text-[#17243A]/60">
+            Toddler fees and any additional boarding or enrolment requirements should be confirmed directly with the admissions office.
+          </p>
         </div>
       </section>
 

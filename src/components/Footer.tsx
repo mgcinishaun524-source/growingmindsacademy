@@ -31,7 +31,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       title: 'programmes',
       links: [
         { label: 'Toddler & ECD A', href: getRouteHref('academics', 'programme-toddler') },
-        { label: 'ECD B & Primary', href: getRouteHref('academics', 'programme-primary') },
+        { label: 'ECD A & B — $250', href: getRouteHref('academics', 'programme-ecd-b') },
+        { label: 'Grades 1–7 — $300', href: getRouteHref('academics', 'programme-primary') },
+        { label: 'Boarding — $400', href: getRouteHref('admissions') },
         { label: 'Robotics, Coding & ICT', href: getRouteHref('innovation') },
         { label: 'Contact Office', href: getRouteHref('contact') },
       ],

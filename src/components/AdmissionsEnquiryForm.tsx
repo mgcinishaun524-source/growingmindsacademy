@@ -321,9 +321,10 @@ export const AdmissionsEnquiryForm: React.FC<{ initialProgramme?: string }> = ({
           >
             {ACADEMIC_PROGRAMMES.map((prog) => (
               <option key={prog.id} value={prog.title}>
-                {prog.title}
+                {prog.title}{prog.fee ? ` — ${prog.fee}` : ''}
               </option>
             ))}
+            <option value="Boarding Facility">Boarding Facility — $400</option>
           </select>
         </div>
 

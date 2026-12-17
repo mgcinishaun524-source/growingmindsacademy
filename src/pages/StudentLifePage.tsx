@@ -23,6 +23,7 @@ type LifeFilter =
   | 'Sports'
   | 'Creative Arts'
   | 'Music'
+  | 'Boarding'
   | 'Campus & Clubs'
   | 'Graduation';
 
@@ -31,6 +32,7 @@ const LIFE_FILTER_TABS: LifeFilter[] = [
   'Sports',
   'Creative Arts',
   'Music',
+  'Boarding',
   'Campus & Clubs',
   'Graduation',
 ];

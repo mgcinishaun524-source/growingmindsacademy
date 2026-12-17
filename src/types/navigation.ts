@@ -17,6 +17,8 @@ export interface ProgrammeInfo {
   index: string;
   title: string;
   stageLabel: string;
+  fee?: string;
+  feeLabel?: string;
   summary: string;
   editorialDetail: string;
   focusAreas: string[];
